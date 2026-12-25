@@ -3,7 +3,7 @@ import {readHistory, replaceHistory} from './history.js';
 import {KEY} from './storage.js';
 
 const names = new Map(topics.map(t => [t.id, t.name]));
-const modes = new Map([['practice','Practice'], ['speed','Speed'], ['mistakes','Mistakes']]);
+const modes = new Map([['practice','Practice'], ['speed','Speed'], ['mistakes','Mistakes'], ['smart','Smart practice']]);
 const result = a => a.skipped ? 'Skipped' : a.correct ? 'Correct' : 'Incorrect';
 const version = 'NumberVerse/1';
 
