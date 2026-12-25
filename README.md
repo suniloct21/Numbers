@@ -24,7 +24,7 @@ Static requests are currently free; optional domain registration costs extra. No
 
 ## PWA and data
 Visit once successfully online over HTTPS or localhost to cache the app. Use the browser's install option, or on iOS Safari, Share > Add to Home Screen. The service worker caches local assets only. Browser support varies. Bump the cache version in dist/sw.js on updates.
-Progress is localStorage per origin/browser, not synced across devices. Settings permits JSON export and reset; export is a readable backup but import is not implemented. Clearing browser data removes scores. Hosting providers may have ordinary infrastructure access logs; the app does not send progress or personal data to them.
+Scores and up to 30 session summaries use localStorage. Each accepted answer and skip is saved immediately in IndexedDB (numberverse-history, attempts), linked by sessionId. responseMs counts elapsed milliseconds from question display, including idle time. History stays in this browser on this origin until reset, site data removal or browser eviction. Settings exports summary progress only. Reset clears both stores. No sync or import is provided.
 
 ## Source
 - dist/index.html — semantic shell and navigation
