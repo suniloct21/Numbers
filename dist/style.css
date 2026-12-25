@@ -25,3 +25,4 @@
 .performance .bar div{height:100%;background:linear-gradient(90deg,var(--blue),var(--mint));border-radius:inherit}
 .daily{max-height:460px;overflow:auto;padding-right:6px}
 .mistakes .attempt{border-top:1px solid var(--border)}
+#answerForm [hidden]{display:none}

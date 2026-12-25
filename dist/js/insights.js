@@ -116,7 +116,7 @@ function render(root,report,days) {
 export async function showInsights(root) {
   root.innerHTML=`<div class="filters panel">
     <label>Period<select><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="0">All time</option></select></label>
-    <label>Mode<select><option value="">All modes</option><option value="practice">Practice</option><option value="speed">Speed</option><option value="mistakes">Mistakes</option></select></label>
+    <label>Mode<select><option value="">All modes</option><option value="practice">Practice</option><option value="speed">Speed</option><option value="mistakes">Mistakes</option><option value="smart">Smart practice</option></select></label>
     </div><div class="report">Loading history…</div>`;
   const [period,mode]=root.querySelectorAll('select');
   const report=root.querySelector('.report');

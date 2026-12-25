@@ -51,7 +51,7 @@ Browser smoke checks: landing page, square mission setup, answer 305² = 93025, 
 Challenger defaults include squares 100–400, cubes 16–50, square roots with answers 21–100, and multiplication 10–99 × 100–999. Four levels; practice sessions offer 5/10/20 questions and optional adaptation after five answers (5 correct: increase; at most 2 correct: decrease). Speed sessions use fixed difficulty by default and 30/60/120 seconds. Personal bests are separated by topic, time, starting level and adaptive setting and only count completed timed rounds. Division questions use exact whole-number results in this version. Skipped questions are listed separately and not counted in accuracy.
 
 ### Learning dashboard
-Choose practice, speed, mistakes or all modes. The 7 and 30 day windows include today in local time and compare with the preceding equal number of calendar days. All time includes all available detailed history. Daily progress lists active dates only. Accuracy and average elapsed time exclude skips and include repeated attempts. Pauses count toward elapsed time.
+Choose practice, speed, mistakes, smart practice or all modes. The 7 and 30 day windows include today in local time and compare with the preceding equal number of calendar days. All time includes all available detailed history. Daily progress lists active dates only. Accuracy and average elapsed time exclude skips and include repeated attempts. Pauses count toward elapsed time.
 
 The practice suggestion uses the most incorrect answers, breaking ties by skips. Questions to revisit groups identical prompts by actual topic, showing up to ten with the most incorrect answers and using the latest mistake to break ties. Earlier mistakes remain visible after a correct response.
 
@@ -59,3 +59,10 @@ The practice suggestion uses the most incorrect answers, breaking ties by skips.
 Open Practice my mistakes from the home page or dashboard. The list uses all saved history, independent of dashboard filters. For each topic and exact question, the latest submitted answer determines whether it needs practice. Skips leave the list unchanged. A correct answer in any mode clears the question without deleting history.
 
 Choose a topic or all topics and up to 5, 10, 20 or all available questions. Rounds are untimed and start with the oldest unresolved mistakes. Each retry keeps the original level, counts toward accuracy and XP, and appears under Mistakes in history and the dashboard. Adaptive difficulty stays unchanged.
+
+### Smart practice
+Choose one topic or all topics and an untimed round of 5, 10 or 20. The schedule uses saved answers from every mode, grouped by topic and exact question. It is rebuilt locally, including after backup restore. Skips have no effect.
+
+A miss becomes eligible after five more submitted answers across topics or at the next local midnight, whichever comes first. A correct answer starts a one-day wait. Successful due reviews increase the gap to 3, 7, 14 and then 30 days, capped at 30. Early correct repeats do not advance the schedule. A miss resets it.
+
+Each ten slots target four due mistakes, two due correct answers that took at least 10 seconds (including pauses), three new questions and one other due correct answer. In-round retries take priority. Empty categories use other due reviews or new questions. Reviews keep their original difficulty. New questions use the saved topic level or Explorer for a new topic. A round can end early if 120 generation attempts find no unseen question and nothing is due.
