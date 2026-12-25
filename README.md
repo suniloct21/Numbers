@@ -24,7 +24,12 @@ Static requests are currently free; optional domain registration costs extra. No
 
 ## PWA and data
 Visit once successfully online over HTTPS or localhost to cache the app. Use the browser's install option, or on iOS Safari, Share > Add to Home Screen. The service worker caches local assets only. Browser support varies. Bump the cache version in dist/sw.js on updates.
-Scores and up to 30 session summaries use localStorage. Each accepted answer and skip is saved immediately in IndexedDB (numberverse-history, attempts), linked by sessionId. responseMs counts elapsed milliseconds from question display, including idle time. History stays in this browser on this origin until reset, site data removal or browser eviction. Settings exports summary progress only. Reset clears both stores. No sync or import is provided.
+Scores and up to 30 session summaries use localStorage. Each accepted answer and skip is saved immediately in IndexedDB (numberverse-history, attempts), linked by sessionId. responseMs counts elapsed milliseconds from question display, including idle time. History stays in this browser on this origin until reset, site data removal or browser eviction. Reset clears both stores. There is no automatic sync.
+
+### Answer history and backups
+Open Answer history to search by question and filter by topic, result, mode, difficulty or inclusive local dates. The newest saved records appear first, 20 per page. Mixed missions use the individual question topic. Export filtered CSV includes all matching pages with UTC timestamps and times in milliseconds.
+
+In Settings, Download backup saves scores, sessions and all answers as JSON. Keep the file private. Restore backup replaces local data after confirmation. Save a current backup before replacing data and close other NumberVerse tabs. Export progress still saves summaries only and cannot be restored as a full backup.
 
 ## Source
 - dist/index.html — semantic shell and navigation
@@ -44,3 +49,13 @@ Browser smoke checks: landing page, square mission setup, answer 305² = 93025, 
 
 ## Design choices
 Challenger defaults include squares 100–400, cubes 16–50, square roots with answers 21–100, and multiplication 10–99 × 100–999. Four levels; practice sessions offer 5/10/20 questions and optional adaptation after five answers (5 correct: increase; at most 2 correct: decrease). Speed sessions use fixed difficulty by default and 30/60/120 seconds. Personal bests are separated by topic, time, starting level and adaptive setting and only count completed timed rounds. Division questions use exact whole-number results in this version. Skipped questions are listed separately and not counted in accuracy.
+
+### Learning dashboard
+Choose practice, speed, mistakes or all modes. The 7 and 30 day windows include today in local time and compare with the preceding equal number of calendar days. All time includes all available detailed history. Daily progress lists active dates only. Accuracy and average elapsed time exclude skips and include repeated attempts. Pauses count toward elapsed time.
+
+The practice suggestion uses the most incorrect answers, breaking ties by skips. Questions to revisit groups identical prompts by actual topic, showing up to ten with the most incorrect answers and using the latest mistake to break ties. Earlier mistakes remain visible after a correct response.
+
+### Practice my mistakes
+Open Practice my mistakes from the home page or dashboard. The list uses all saved history, independent of dashboard filters. For each topic and exact question, the latest submitted answer determines whether it needs practice. Skips leave the list unchanged. A correct answer in any mode clears the question without deleting history.
+
+Choose a topic or all topics and up to 5, 10, 20 or all available questions. Rounds are untimed and start with the oldest unresolved mistakes. Each retry keeps the original level, counts toward accuracy and XP, and appears under Mistakes in history and the dashboard. Adaptive difficulty stays unchanged.
