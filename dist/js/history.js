@@ -58,3 +58,25 @@ export function captureAttempt(game, given, correct, skipped = false) {
   game.history.push(attempt);
   return write(store => store.add(attempt));
 }
+
+export async function readHistory() {
+  const db = await openHistory();
+  return new Promise((resolve, reject) => {
+    const request = db.transaction('attempts').objectStore('attempts').getAll();
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+// Queue replacement in one transaction so a failed insert preserves the old rows.
+export function replaceHistory(rows) {
+  return write(store => {
+    try {
+      store.clear();
+      for (const row of rows) store.add(row);
+    } catch (error) {
+      store.transaction.abort();
+      throw error;
+    }
+  });
+}
