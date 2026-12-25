@@ -1,0 +1,8 @@
+import {nextLevel} from './math.js';
+export const KEY='numberverse-v1';
+export const fresh=()=>({total:0,correct:0,xp:0,bestStreak:0,skills:{},sessions:[],bests:{}});
+export function load(storage=globalThis.localStorage){try{let p=JSON.parse(storage.getItem(KEY));return p&&typeof p.total==='number'&&p.skills&&Array.isArray(p.sessions)?{...fresh(),...p}:fresh()}catch{return fresh()}}
+export function save(p,storage=globalThis.localStorage){try{storage.setItem(KEY,JSON.stringify(p));return true}catch{return false}}
+export function record(p,topic,correct,streak,adaptive,level){let s=p.skills[topic]??={total:0,correct:0,level:1,recent:[]};p.total++;s.total++;if(correct){p.correct++;s.correct++;p.xp+=10;p.bestStreak=Math.max(p.bestStreak,streak)}if(adaptive){if(s.level!==level)s.recent=[];s.level=level;s.recent.push(correct)}if(s.recent.length>=5){if(adaptive)s.level=nextLevel(level,s.recent);s.recent=[]}return s.level}
+export function finish(p,s){p.sessions.unshift(s);p.sessions=p.sessions.slice(0,30);if(s.mode==='speed'&&s.completed){let key=s.topic+'-'+s.duration+'-'+s.level+(s.adaptive?'-adaptive':'-fixed');p.bests[key]=Math.max(p.bests[key]??0,s.correct)}}
+export function badges(p){return [{icon:'✦',name:'First star',desc:'Answer 1 correctly',earned:p.correct>=1},{icon:'☄',name:'Hot streak',desc:'5 correct in a row',earned:p.bestStreak>=5},{icon:'◉',name:'Century',desc:'100 correct answers',earned:p.correct>=100},{icon:'♜',name:'Explorer',desc:'Try 5 subjects',earned:Object.keys(p.skills).length>=5},{icon:'⚡',name:'Speed pilot',desc:'Finish a timed mission',earned:Object.keys(p.bests).length>0},{icon:'★',name:'Supernova',desc:'Earn 500 XP',earned:p.xp>=500}]}
