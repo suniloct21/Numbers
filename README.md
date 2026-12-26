@@ -1,7 +1,7 @@
 # NumberVerse
 A static, responsive mathematics playground with Google sign-in for approved family accounts. Learning history stays in this browser.
 
-**Before running or deploying**, follow [Family sign-in setup](FIREBASE.md). The blank configuration intentionally keeps the playground locked.
+**Before running or deploying**, follow [Family sign-in setup](FIREBASE.md). The dooyeenumbers web app is configured. Access stays locked until Firebase Authentication is enabled and family UIDs are approved.
 
 ## Run locally (Windows, macOS, Linux)
 1. Extract the ZIP.

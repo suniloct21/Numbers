@@ -61,4 +61,5 @@ test('popup rejection and late errors cannot overwrite newer listener state',asy
   assert.match(signInMessage({code:'auth/popup-closed-by-user'}),/cancelled/);
   assert.match(signInMessage({code:'auth/network-request-failed'}),/internet/);
   assert.match(signInMessage({code:'auth/unauthorized-domain'}),/configuration/);
+  assert.match(signInMessage({code:'auth/configuration-not-found'}),/configuration/);
 });

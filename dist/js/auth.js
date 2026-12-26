@@ -13,6 +13,7 @@ export function signInMessage(error) {
       return 'Allow pop-ups for this site, then try again.';
     case 'auth/network-request-failed':
       return 'Check your internet connection and try again.';
+    case 'auth/configuration-not-found':
     case 'auth/unauthorized-domain':
     case 'auth/operation-not-allowed':
     case 'auth/invalid-api-key':
