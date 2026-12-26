@@ -66,3 +66,10 @@ Choose one topic or all topics and an untimed round of 5, 10 or 20. The schedule
 A miss becomes eligible after five more submitted answers across topics or at the next local midnight, whichever comes first. A correct answer starts a one-day wait. Successful due reviews increase the gap to 3, 7, 14 and then 30 days, capped at 30. Early correct repeats do not advance the schedule. A miss resets it.
 
 Each ten slots target four due mistakes, two due correct answers that took at least 10 seconds (including pauses), three new questions and one other due correct answer. In-round retries take priority. Empty categories use other due reviews or new questions. Reviews keep their original difficulty. New questions use the saved topic level or Explorer for a new topic. A round can end early if 120 generation attempts find no unseen question and nothing is due.
+
+### Number Lab
+Use Number Lab from the home page or navigation. Calculations run left to right. The four power and root keys apply immediately to the current entry. Swipe long values horizontally to see every digit. Input is limited to 100 characters. BigInt keeps whole numbers and finite decimal calculations exact within the display limits. Rounded results carry ≈ and require a new entry before calculating again.
+
+Lab history starts off. Enabling it saves up to 2,000 local events in this browser. Each records a timestamp and event type (session start/end, operation, completed calculation, correction, error or clear). Completed calculations retain only operation, input size bands and pattern/retry flags. No exact operands, results or keystroke streams are stored. A session begins when enabled or entering Lab with history on and ends on pause, navigation or page hide. Abrupt browser termination may omit the final event. Parent observations and JSON export are aggregate only. Clear Lab history deletes these events and disables logging. Challenge backups and resets are independent.
+
+Run npm test for logic tests. With Python Playwright and Chromium installed, run python3 tests/lab-mobile.py for the 360px layout and navigation checks.
