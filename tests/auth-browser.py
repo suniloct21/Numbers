@@ -91,6 +91,18 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     action.click()
     expect(page.locator('#profile-name')).to_contain_text('Family member')
     expect(page.locator('#profile-photo')).to_be_visible()
+    version = page.evaluate("async () => (await import('./js/version.js')).APP_VERSION")
+    page.click('nav [data-page=insights]')
+    for width in [320,360,768,1280]:
+        page.set_viewport_size(dict(width=width,height=740))
+        expect(page.locator('#app-version')).to_have_text('v'+version)
+        assert page.evaluate('''() => {
+          const [name,version,logout] = ['profile-name','app-version','logout'].map(
+            id => document.getElementById(id).getBoundingClientRect());
+          return name.width > 0 && name.bottom <= version.top &&
+            Math.max(name.right,version.right) <= logout.left && logout.right <= innerWidth;
+        }''')
+    page.set_viewport_size(dict(width=360,height=740))
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.reload()
     expect(page.locator('.shell')).to_be_visible()

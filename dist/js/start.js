@@ -1,8 +1,10 @@
+import {APP_VERSION} from './version.js';
 import {firebaseConfig, familyUids} from './firebase-config.js';
 import {observeFamily} from './auth.js';
 import {startPlay, stopPlay} from './app.js';
 
 const find = selector => document.querySelector(selector);
+find('#app-version').textContent = 'v'+APP_VERSION;
 const shell = find('.shell');
 const login = find('#login');
 const action = find('#auth-action');
@@ -15,7 +17,7 @@ function lock(message, mode) {
   shell.hidden = true;
   if (activeUid) stopPlay();
   activeUid = undefined;
-  name.textContent = '';
+  name.textContent = name.title = '';
   photo.hidden = true;
   photo.removeAttribute('src');
   login.hidden = false;
@@ -29,7 +31,7 @@ function lock(message, mode) {
 
 function open(user) {
   if (activeUid && user.uid !== activeUid) stopPlay();
-  name.textContent = user.displayName || 'Family member';
+  name.textContent = name.title = user.displayName?.trim() || 'Family member';
   photo.hidden = true;
   photo.removeAttribute('src');
   if (user.photoURL?.startsWith('https://')) {
