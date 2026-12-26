@@ -8,7 +8,7 @@ import {captureAttempt, clearHistory} from './history.js';
 import {topics,levels,question,check,analyze,isPrime,fibonacci,ranges} from './math.js';
 import {load,save,record,finish,badges,fresh} from './storage.js';
 const $=s=>document.querySelector(s), content=$('#content');
-let progress=load(), page='home', game=null, timer=null, selected='square', deferredInstall=null, persistOK=true;
+let playing=false, progress, page='home', game=null, timer=null, selected='square', deferredInstall=null, persistOK=true;
 const names={lab:'Number Lab',smart:'Smart practice',mistakes:'Practice my mistakes',insights:'Learning dashboard',history:'Answer history',home:'Mission control',arena:'Mental math',speed:'Speed challenge',explore:'Number explorer',progress:'Achievements',settings:'Settings'};
 const topicName=id=>topics.find(t=>t.id===id)?.name??'Mixed maths';
 const fmt=n=>Number(n).toLocaleString('en-IN');
@@ -79,7 +79,7 @@ $('#inspect').onsubmit=e=>{e.preventDefault();const input=$('#number');
 };document.querySelectorAll('[data-num]').forEach(b=>b.onclick=()=>{$('#number').value=b.dataset.num;inspect(Number(b.dataset.num))});inspect(127);
 let count=12;function fib(){$('#fib').innerHTML=fibonacci(count).map(n=>'<span>'+n+'</span>').join('');$('#moreFib').disabled=count===60}$('#moreFib').onclick=()=>{count=Math.min(60,count+8);fib()};fib();function big(){let n=Number($('#power').value),map={0:'One',1:'Ten',2:'Hundred',3:'Thousand',5:'Lakh',6:'Million',7:'Crore',9:'Billion',12:'Trillion',15:'Quadrillion',18:'Quintillion',21:'Sextillion',100:'Googol'};$('#big').textContent=10n**BigInt(n);$('#bigName').textContent='10 to the power '+n+' · '+(map[n]??n+' zeros')}$('#power').oninput=big;big()}
 function achievements(){content.innerHTML=intro('Your achievements','Celebrate your own progress, one discovery at a time.')+stats()+'<div class="sectionHead"><h2>Mission badges</h2><p>'+badges(progress).filter(b=>b.earned).length+' of 6 earned</p></div><div class="badges">'+badges(progress).map(b=>'<div class="badge '+(b.earned?'':'locked')+'"><span class="medal">'+b.icon+'</span><h3>'+b.name+'</h3><p>'+b.desc+'</p><p>'+(b.earned?'Unlocked':'Not yet unlocked')+'</p></div>').join('')+'</div><div class="sectionHead"><h2>Maths world progress</h2></div><div class="panel">'+topics.filter(t=>t.id!=='mixed').map(t=>{let s=progress.skills[t.id],a=s?accuracy(s.correct,s.total):0;return '<div class="skillrow"><span>'+t.name+'<br><small class="muted">'+(s?levels[s.level]+' · '+s.correct+'/'+s.total:'Not played')+'</small></span><div class="bar"><div style="width:'+a+'%"></div></div><span>'+a+'%</span></div>'}).join('')+'</div><div class="sectionHead"><h2>Speed personal bests</h2></div><div class="panel">'+(Object.entries(progress.bests).length?Object.entries(progress.bests).map(([k,v])=>{let [t,d,l,a]=k.split('-');return '<div class="session"><span>'+topicName(t)+' · '+d+'s · '+levels[l]+' · '+a+'</span><strong>'+v+' correct</strong></div>'}).join(''):'<p>Finish a speed challenge to set your first personal best.</p>')+'</div><div class="sectionHead"><h2>Recent missions</h2></div><div class="panel">'+(progress.sessions.length?progress.sessions.slice(0,10).map(s=>'<div class="session"><span>'+topicName(s.topic)+' · '+(s.mode==='speed'?'Speed':s.mode==='smart'?'Smart practice':s.mode==='mistakes'?'Mistakes':'Practice')+'<br><small class="muted">'+new Date(s.date).toLocaleDateString()+'</small></span><span>'+s.correct+'/'+s.attempts+' correct · '+s.seconds+'s</span></div>').join(''):'<p>Your missions will appear here once you play.</p>')+'</div>'}
-function settings(){content.innerHTML=intro('Settings','Your playground stays on this device.')+'<div class="panel"><h2>Progress and privacy</h2><p class="space">No accounts, advertising or external analytics. This browser saves scores, questions, answers, skips and response times locally. Export progress includes scores and session summaries only. Reset clears progress and challenge answers. Number Lab has separate history controls.</p><div class="answers"><button class="secondary" data-page="history">Answer history</button><button class="secondary" id="export">Export progress</button><button class="secondary danger" id="reset">Reset progress</button></div><p id="settingsStatus" role="status">'+(persistOK?'':'Browser storage is unavailable; progress may not survive a reload.')+'</p></div><div class="panel space"><h2>Backup and restore</h2><p>Save all scores and answer history in one JSON file. Restore replaces the data on this device.</p><div class="answers"><button class="primary" id="backup">Download backup</button><button class="secondary" id="restore">Restore backup</button><input hidden type="file" id="restoreFile" accept=".json,application/json"></div><p role="status" id="backupStatus"></p></div><div class="panel space"><h2>Offline play</h2><p class="space">After the first successful load over HTTPS or localhost, NumberVerse can work offline. On iPhone or iPad, use Safari Share → Add to Home Screen. On compatible desktop or Android browsers, use the browser install menu.</p></div>';setupBackup($('#backup').closest('.panel'),()=>progress,p=>{
+function settings(){content.innerHTML=intro('Settings','Your playground stays on this device.')+'<div class="panel"><h2>Progress and privacy</h2><p class="space">Google sign-in controls family access. Everyone using this browser shares its local progress. This browser saves scores, questions, answers, skips and response times locally. Export progress includes scores and session summaries only. Reset clears progress and challenge answers. Number Lab has separate history controls.</p><div class="answers"><button class="secondary" data-page="history">Answer history</button><button class="secondary" id="export">Export progress</button><button class="secondary danger" id="reset">Reset progress</button></div><p id="settingsStatus" role="status">'+(persistOK?'':'Browser storage is unavailable; progress may not survive a reload.')+'</p></div><div class="panel space"><h2>Backup and restore</h2><p>Save all scores and answer history in one JSON file. Restore replaces the data on this device.</p><div class="answers"><button class="primary" id="backup">Download backup</button><button class="secondary" id="restore">Restore backup</button><input hidden type="file" id="restoreFile" accept=".json,application/json"></div><p role="status" id="backupStatus"></p></div><div class="panel space"><h2>Offline play</h2><p class="space">Sign in online first. Offline play needs a saved session and cached files. On iPhone or iPad, use Safari Share → Add to Home Screen. On compatible desktop or Android browsers, use the browser install menu.</p></div>';setupBackup($('#backup').closest('.panel'),()=>progress,p=>{
   progress=p;
   persistOK=true;
   top();
@@ -98,7 +98,7 @@ $('#export').onclick=()=>{let blob=new Blob([JSON.stringify(progress,null,2)],{t
     status.textContent=saved?'Progress reset. Could not clear answer history.':'Could not reset progress or answer history.';
   }
 }}
-function navigate(p){if(!names[p])p='home';if(game){if(!confirm('Leave this mission? Answered questions stay saved.'))return;clearInterval(timer);timer=null;game=null}leaveLab?.();
+function navigate(p){if(!playing)return;if(!names[p])p='home';if(game){if(!confirm('Leave this mission? Answered questions stay saved.'))return;clearInterval(timer);timer=null;game=null}leaveLab?.();
   leaveLab=undefined;
   document.body.classList.toggle('lab-open',p==='lab');
   page=p;$('#breadcrumb').textContent=names[p];document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.page===p);if(b.dataset.page===p)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(p==='home')home();else if(p==='arena'||p==='speed')setup(p==='speed');else if(p==='lab')leaveLab=showLab(content);else if(p==='explore')explore();else if(p==='smart')smart();else if(p==='mistakes')mistakes();else if(p==='insights'){
@@ -108,4 +108,24 @@ function navigate(p){if(!names[p])p='home';if(game){if(!confirm('Leave this miss
   content.innerHTML=intro('Answer history','Newest first · Local time · Full backups are available in Settings.')+'<div id="reviewHistory"></div>';
   showHistory($('#reviewHistory'));
 }else if(p==='progress')achievements();else settings();content.focus({preventScroll:true});window.scrollTo(0,0)}
-document.addEventListener('click',e=>{let b=e.target.closest('[data-page],[data-topic]');if(!b)return;if(b.dataset.topic){selected=b.dataset.topic;navigate(page==='speed'?'speed':'arena')}else navigate(b.dataset.page)});$('.brand').onclick=e=>{e.preventDefault();navigate('home')};window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('#install').hidden=false});$('#install').onclick=async()=>{if(deferredInstall){await deferredInstall.prompt();deferredInstall=null;$('#install').hidden=true}};if('serviceWorker'in navigator&&['http:','https:'].includes(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});top();navigate('home');
+document.addEventListener('click',e=>{if(!playing)return;let b=e.target.closest('[data-page],[data-topic]');if(!b)return;if(b.dataset.topic){selected=b.dataset.topic;navigate(page==='speed'?'speed':'arena')}else navigate(b.dataset.page)});$('.brand').onclick=e=>{e.preventDefault();navigate('home')};window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('#install').hidden=false});$('#install').onclick=async()=>{if(deferredInstall){await deferredInstall.prompt();deferredInstall=null;$('#install').hidden=true}};if('serviceWorker'in navigator&&['http:','https:'].includes(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+export function startPlay(){
+  progress=load();
+  persistOK=true;
+  playing=true;
+  top();
+  navigate('home');
+}
+
+export function stopPlay(){
+  playing=false;
+  clearInterval(timer);
+  timer=game=progress=null;
+  leaveLab?.();
+  leaveLab=undefined;
+  selected='square';
+  document.body.classList.remove('lab-open');
+  content.replaceChildren();
+  $('#historyWarning').hidden=true;
+  $('#topXP').textContent=$('#topStreak').textContent='0';
+}
