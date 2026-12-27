@@ -1,4 +1,5 @@
 """Optional browser regression test. Run with python3 tests/lab-mobile.py."""
+from auth_fixture import signed_in
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from pathlib import Path
@@ -11,14 +12,15 @@ server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler,
 Thread(target=server.serve_forever, daemon=True).start()
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=which('chromium'))
-    page = browser.new_page(viewport={'width':360, 'height':740}, is_mobile=True, has_touch=True)
+    page = browser.new_page(viewport={'width':360, 'height':740}, is_mobile=True, has_touch=True, service_workers="block")
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
+    signed_in(page)
     page.goto(f'http://127.0.0.1:{server.server_port}')
     page.set_default_timeout(5000)
 
     def nav(name):
-        page.locator(f'nav [data-page="{name}"]').click()
+        page.locator(f'.sidebar [data-page="{name}"]').click()
 
     def press(key):
         page.locator(f'.lab [data-key="{key}"]').tap()

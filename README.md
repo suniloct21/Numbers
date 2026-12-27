@@ -1,5 +1,7 @@
-# NumberVerse 1.0
-A static, responsive, space-themed mathematics playground for advanced young learners. No external dependencies, accounts, analytics, ads, or personal information fields.
+# NumberVerse
+A static, responsive mathematics playground with Google sign-in for approved family accounts. Learning history stays in this browser.
+
+**Before running or deploying**, follow [Family sign-in setup](FIREBASE.md). The dooyeenumbers web app is configured. Access stays locked until Firebase Authentication is enabled and family UIDs are approved.
 
 ## Run locally (Windows, macOS, Linux)
 1. Extract the ZIP.
@@ -10,7 +12,7 @@ A static, responsive, space-themed mathematics playground for advanced young lea
 4. Open http://localhost:8000 in a browser. Do not double-click index.html; modules and the service worker require a web origin.
 5. Press Ctrl+C in the terminal to stop the server.
 
-Use your computer's LAN IP instead of localhost to play from a device on the same Wi-Fi; allow the port on your private network only. Offline/PWA features require HTTPS or localhost, not ordinary HTTP LAN addresses.
+Use localhost for local sign-in or an explicitly authorized HTTPS hostname on other devices.
 
 ## Deploy to Cloudflare Pages (free static hosting)
 1. Create or sign into a Cloudflare account at https://dash.cloudflare.com/.
@@ -23,7 +25,10 @@ Official docs: https://developers.cloudflare.com/pages/get-started/direct-upload
 Static requests are currently free; optional domain registration costs extra. No custom domain is required. A standalone Pages deployment is public by default; do not embed a child's name, photo or records. Cloudflare Access is optional if you want to restrict access.
 
 ## PWA and data
-Visit once successfully online over HTTPS or localhost to cache the app. Use the browser's install option, or on iOS Safari, Share > Add to Home Screen. The service worker caches local assets only. Browser support varies. Bump the cache version in dist/sw.js on updates.
+Visit once successfully online over HTTPS or localhost to cache the app. Use the browser's install option, or on iOS Safari, Share > Add to Home Screen. The service worker caches the app and pinned Firebase SDK scripts. Sign in online first. Browser support varies. The signed-in header and offline cache share the release number from `dist/js/version.js`.
+
+### Release versioning
+Start with v1.1.0 for family sign-in. Update APP_VERSION in that file once per release. Increment the patch for fixes (1.1.1), the minor for new features (1.2.0), or the major for breaking changes (2.0.0). This release number is independent of stored progress and backup formats.
 Scores and up to 30 session summaries use localStorage. Each accepted answer and skip is saved immediately in IndexedDB (numberverse-history, attempts), linked by sessionId. responseMs counts elapsed milliseconds from question display, including idle time. History stays in this browser on this origin until reset, site data removal or browser eviction. Reset clears both stores. There is no automatic sync.
 
 ### Answer history and backups
