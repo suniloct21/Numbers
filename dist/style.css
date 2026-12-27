@@ -70,3 +70,12 @@
 #logout{min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:#282d4d;white-space:nowrap}
 .topbar{flex-wrap:wrap}
 @media(max-width:560px){.account{width:100%}#logout{margin-left:auto}#profile-name{max-width:48vw}}
+
+.policy{max-width:720px;margin:auto;padding:clamp(20px,5vw,48px);line-height:1.65;overflow-wrap:anywhere}
+.policy h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:24px 0}
+.policy h2{margin:28px 0 8px;font-size:21px}
+.policy p,.policy li{margin-bottom:14px;color:#dddff5}
+.policy ul{padding-left:20px}
+.policy-links{display:flex;justify-content:center;flex-wrap:wrap;gap:0 16px;margin-top:8px;font-size:14px}
+.policy-links a,.policy a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.policy-links a{display:inline-flex;align-items:center;min-height:44px}
