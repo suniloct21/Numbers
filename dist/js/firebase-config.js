@@ -9,4 +9,7 @@ export const firebaseConfig = {
 };
 
 // Firebase Authentication UIDs, not email addresses or Google account IDs.
-export const familyUids = [];
+export const familyUids = [
+  'WCyYcCFxu5PHe667tgM7i9X9G113',
+  'Ohlm01bs0iN7dhBuH4erhao8B5s2'
+];
