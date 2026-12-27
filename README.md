@@ -25,10 +25,10 @@ Official docs: https://developers.cloudflare.com/pages/get-started/direct-upload
 Static requests are currently free; optional domain registration costs extra. No custom domain is required. A standalone Pages deployment is public by default; do not embed a child's name, photo or records. Cloudflare Access is optional if you want to restrict access.
 
 ## PWA and data
-Visit once successfully online over HTTPS or localhost to cache the app. Use the browser's install option, or on iOS Safari, Share > Add to Home Screen. The service worker caches the app and pinned Firebase SDK scripts. Sign in online first. Browser support varies. The signed-in header and offline cache share the release number from `dist/js/version.js`.
+Visit once successfully online over HTTPS or localhost to cache the app. Use the browser's install option, or on iOS Safari, Share > Add to Home Screen. The service worker caches the app and pinned Firebase SDK scripts. Sign in online first. Browser support varies. The signed-in header and offline cache use the same release number as `dist/js/version.js`.
 
 ### Release versioning
-Start with v1.1.0 for family sign-in. Update APP_VERSION in that file once per release. Increment the patch for fixes (1.1.1), the minor for new features (1.2.0), or the major for breaking changes (2.0.0). This release number is independent of stored progress and backup formats.
+Start with v1.1.0 for family sign-in. Update APP_VERSION in that file and dist/sw.js (checked by npm test) once per release. Increment the patch for fixes (1.1.1), the minor for new features (1.2.0), or the major for breaking changes (2.0.0). This release number is independent of stored progress and backup formats.
 Scores and up to 30 session summaries use localStorage. Each accepted answer and skip is saved immediately in IndexedDB (numberverse-history, attempts), linked by sessionId. responseMs counts elapsed milliseconds from question display, including idle time. History stays in this browser on this origin until reset, site data removal or browser eviction. Reset clears both stores. There is no automatic sync.
 
 ### Answer history and backups
